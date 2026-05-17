@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Now - Global Facebook Grant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #0ea5e9;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-helper {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.75rem;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            justify-content: center;
+        }
+
+        button {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--text);
+            flex: 1;
+            max-width: 300px;
+            border: 2px solid var(--border);
+        }
+
+        .btn-reset:hover {
+            background: var(--border);
+        }
+
+        .success-message {
+            display: none;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--success);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .progress-indicator {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 2rem;
+            }
+
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-reset {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <h1>Grant Application Form</h1>
+        <p>Global Facebook Grant - International Monetary Fund</p>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="info-box">
+                <h4>📋 Application Process</h4>
+                <p>Please complete all sections of this form. Applications are reviewed within 14 business days. You will receive email confirmation upon submission.</p>
+            </div>
+
+            <div class="progress-indicator">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+            </div>
+
+            <form id="applicationForm">
+                <!-- PERSONAL INFORMATION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">👤</span>
+                        Personal Information
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <div class="error-message" id="firstNameError">First name is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <div class="error-message" id="lastNameError">Last name is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message" id="emailError">Valid email is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <div class="error-message" id="phoneError">Phone number is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        <div class="form-helper">You must be 18 years or older</div>
+                        <div class="error-message" id="dobError">Valid date of birth is required</div>
+                    </div>
+                </div>
+
+                <!-- ADDRESS INFORMATION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">🏠</span>
+                        Address Information
+                    </div>
+
+                    <div class="form-group">
+                        <label for="street">Street Address <span class="required">*</span></label>
+                        <input type="text" id="street" name="street" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State/Province <span class="required">*</span></label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipcode">Postal Code <span class="required">*</span></label>
+                            <input type="text" id="zipcode" name="zipcode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country <span class="required">*</span></label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRANT CATEGORY -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span>
+                        Grant Category
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Grant Category <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="radio" id="healthcare" name="grantCategory" value="Healthcare Support" required>
+                                <label for="healthcare">Healthcare Support - For medical professionals and frontline workers</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="education" name="grantCategory" value="Education Recovery">
+                                <label for="education">Education Recovery - For educators and students</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="business" name="grantCategory" value="Small Business Relief">
+                                <label for="business">Small Business Relief - For small business owners</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="housing" name="grantCategory" value="Housing Assistance">
+                                <label for="housing">Housing Assistance - For housing insecurity support</label>
+                            </div>
+                        </div>
+                        <div class="error-message" id="categoryError">Please select a grant category</div>
+                    </div>
+                </div>
+
+                <!-- FINANCIAL INFORMATION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">💰</span>
+                        Financial Information
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestedAmount">Requested Grant Amount (USD) <span class="required">*</span></label>
+                        <input type="number" id="requestedAmount" name="requestedAmount" min="1000" max="50000" placeholder="Between $1,000 and $50,000" required>
+                        <div class="form-helper">Amount must be between $1,000 and $50,000</div>
+                        <div class="error-message" id="amountError">Enter an amount between $1,000 and $50,000</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annualIncome">Annual Household Income (USD) <span class="required">*</span></label>
+                        <input type="number" id="annualIncome" name="annualIncome" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hardshipDescription">Describe Your Financial Hardship <span class="required">*</span></label>
+                        <textarea id="hardshipDescription" name="hardshipDescription" placeholder="Please explain how the pandemic affected you financially..." required></textarea>
+                        <div class="form-helper">Minimum 50 characters required</div>
+                        <div class="error-message" id="hardshipError">Please provide a detailed description (minimum 50 characters)</div>
+                    </div>
+                </div>
+
+                <!-- EMPLOYMENT INFORMATION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">💼</span>
+                        Employment Information
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employmentStatus">Employment Status <span class="required">*</span></label>
+                        <select id="employmentStatus" name="employmentStatus" required>
+                            <option value="">Select an option</option>
+                            <option value="Employed Full-time">Employed Full-time</option>
+                            <option value="Employed Part-time">Employed Part-time</option>
+                            <option value="Self-employed">Self-employed</option>
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Student">Student</option>
+                            <option value="Retired">Retired</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupation">Current/Previous Occupation <span class="required">*</span></label>
+                        <input type="text" id="occupation" name="occupation" required>
+                    </div>
+                </div>
+
+                <!-- CONSENT & AGREEMENT -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-icon">✅</span>
+                        Agreement & Consent
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="accuracy" name="accuracy" required>
+                            <label for="accuracy">I certify that all information provided is true and accurate <span class="required">*</span></label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">I agree to the privacy policy and data processing terms <span class="required">*</span></label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact" name="contact">
+                            <label for="contact">I agree to receive updates about my application</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUCCESS MESSAGE -->
+                <div class="success-message" id="successMessage">
+                    <strong>✓ Application Submitted Successfully!</strong><br>
+                    Thank you for your application. You will receive a confirmation email shortly. We will review your application within 14 business days.
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">Submit Application</button>
+                    <button type="reset" class="btn-reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <p>For questions, contact us at <strong>fundsgiver@gmail.com</strong> or call <strong>+1 (301) 717-1478</strong></p>
+            <p>&copy; 2026 Global Facebook Grant. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('applicationForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Form validation
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+
+            let isValid = true;
+
+            // Validate first name
+            if (!form.firstName.value.trim()) {
+                document.getElementById('firstNameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate last name
+            if (!form.lastName.value.trim()) {
+                document.getElementById('lastNameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(form.email.value)) {
+                document.getElementById('emailError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate phone
+            if (!form.phone.value.trim()) {
+                document.getElementById('phoneError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate date of birth
+            if (!form.dateOfBirth.value) {
+                document.getElementById('dobError').classList.add('show');
+                isValid = false;
+            } else {
+                const birthDate = new Date(form.dateOfBirth.value);
+                const today = new Date();
+                const age = today.getFullYear() - birthDate.getFullYear();
+                if (age < 18) {
+                    document.getElementById('dobError').textContent = 'You must be at least 18 years old';
+                    document.getElementById('dobError').classList.add('show');
+                    isValid = false;
+                }
+            }
+
+            // Validate grant category
+            if (!form.grantCategory.value) {
+                document.getElementById('categoryError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate amount
+            const amount = parseFloat(form.requestedAmount.value);
+            if (amount < 1000 || amount > 50000) {
+                document.getElementById('amountError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate hardship description
+            if (form.hardshipDescription.value.trim().length < 50) {
+                document.getElementById('hardshipError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show success message
+                successMessage.classList.add('show');
+                
+                // Log form data (in real application, send to server)
+                console.log('Form Data:', {
+                    firstName: form.firstName.value,
+                    lastName: form.lastName.value,
+                    email: form.email.value,
+                    phone: form.phone.value,
+                    dateOfBirth: form.dateOfBirth.value,
+                    street: form.street.value,
+                    city: form.city.value,
+                    state: form.state.value,
+                    zipcode: form.zipcode.value,
+                    country: form.country.value,
+                    grantCategory: form.grantCategory.value,
+                    requestedAmount: form.requestedAmount.value,
+                    annualIncome: form.annualIncome.value,
+                    hardshipDescription: form.hardshipDescription.value,
+                    employmentStatus: form.employmentStatus.value,
+                    occupation: form.occupation.value
+                });
+
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                // Optional: Reset form after 2 seconds
+                setTimeout(() => {
+                    form.reset();
+                    successMessage.classList.remove('show');
+                }, 3000);
+            } else {
+                // Scroll to first error
+                const firstError = document.querySelector('.error-message.show');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Real-time validation for amount field
+        document.getElementById('requestedAmount').addEventListener('change', function() {
+            const amount = parseFloat(this.value);
+            if (amount < 1000 || amount > 50000) {
+                document.getElementById('amountError').classList.add('show');
+            } else {
+                document.getElementById('amountError').classList.remove('show');
+            }
+        });
+
+        // Real-time validation for hardship description
+        document.getElementById('hardshipDescription').addEventListener('input', function() {
+            if (this.value.trim().length < 50) {
+                document.getElementById('hardshipError').classList.add('show');
+            } else {
+                document.getElementById('hardshipError').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
